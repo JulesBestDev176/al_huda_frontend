@@ -1,0 +1,16 @@
+{
+  "name": "Sunna Sénégal",
+  "short_name": "Sunna Sénégal",
+  "description": "Découvrez les hadiths authentiques du Prophète Muhammad ﷺ en français et en arabe.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

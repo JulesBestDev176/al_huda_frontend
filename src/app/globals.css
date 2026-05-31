@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Rakkas&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Al-Huda — Design tokens
+   ============================================================ */
+:root {
+  --green:        #1B4332;
+  --green-deep:   #122E22;
+  --green-700:    #245741;
+  --green-soft:   #2D6A4F;
+  --green-tint:   #EAF1ED;
+  --green-tint-2: #DCE8E2;
+  --brand:        #1B4332;
+
+  --gold:         #D4AF37;
+  --gold-soft:    #E5C766;
+  --gold-deep:    #A8841E;
+
+  --paper:        #FAF7F0;
+  --paper-2:      #F3EEE2;
+  --card:         #FFFFFF;
+
+  --ink:          #1A1A2E;
+  --ink-2:        #3A3A4E;
+  --muted:        #6E6E7E;
+  --hair:         #E7E1D4;
+
+  --sahih:        #2D6A4F;
+  --sahih-bg:     #E6F0EA;
+  --hasan:        #B07A12;
+  --hasan-bg:     #FBF1DA;
+  --daif:         #9B2C2C;
+  --daif-bg:      #F7E5E3;
+
+  --shadow-sm:   0 1px 2px rgba(26,26,46,.05), 0 2px 8px rgba(26,26,46,.05);
+  --shadow-md:   0 4px 14px rgba(18,46,34,.08), 0 1px 3px rgba(18,46,34,.06);
+  --shadow-lg:   0 18px 50px rgba(18,46,34,.16);
+  --shadow-gold: 0 10px 30px rgba(168,132,30,.22);
+}
+
+.dark {
+  --paper:        #0E1A14;
+  --paper-2:      #15231B;
+  --card:         #17241E;
+  --ink:          #ECE8DC;
+  --ink-2:        #C7C5B8;
+  --muted:        #8A9189;
+  --hair:         rgba(255,255,255,.10);
+  --green:        #74C69D;
+  --green-deep:   #E7ECE6;
+  --green-700:    #2D6A4F;
+  --green-soft:   #40916C;
+  --green-tint:   rgba(116,198,157,.14);
+  --green-tint-2: rgba(255,255,255,.13);
+  --gold-deep:    #DDBB63;
+  --sahih:        #7FD0A3;  --sahih-bg: rgba(64,145,108,.20);
+  --hasan:        #E3B24B;  --hasan-bg: rgba(176,122,18,.20);
+  --daif:         #E08A86;  --daif-bg:  rgba(155,44,44,.24);
+  --shadow-sm:   0 1px 2px rgba(0,0,0,.3), 0 2px 10px rgba(0,0,0,.28);
+  --shadow-md:   0 4px 16px rgba(0,0,0,.36);
+  --shadow-lg:   0 18px 50px rgba(0,0,0,.5);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+a, p, h1, h2, h3, h4, h5, h6, span, li, blockquote {
+  overflow-wrap: anywhere;
+}
+
+input, textarea, select, button {
+  font: inherit;
+  min-width: 0;
+}
+
+main, section, article, aside, nav, header, footer, div {
+  min-width: 0;
+}
+
+/* ── Patterns ───────────────────────────────────────────────────────────── */
+.pattern-green {
+  background-color: var(--brand);
+  background-image:
+    repeating-linear-gradient(135deg, rgba(212,175,55,.10) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(45deg,  rgba(212,175,55,.10) 0 1px, transparent 1px 22px);
+}
+.pattern-stars {
+  background-color: var(--brand);
+  background-image:
+    radial-gradient(circle at 0 0,   transparent 9px, rgba(212,175,55,.08) 9px 10px, transparent 10px),
+    radial-gradient(circle at 24px 24px, transparent 9px, rgba(212,175,55,.08) 9px 10px, transparent 10px);
+  background-size: 48px 48px;
+}
+.pattern-paper {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(135deg, rgba(27,67,50,.045) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(45deg,  rgba(27,67,50,.045) 0 1px, transparent 1px 26px);
+}
+
+/* ── Typography atoms ───────────────────────────────────────────────────── */
+.font-arabic  { font-family: 'Noto Naskh Arabic', 'Amiri', serif; }
+.font-amiri   { font-family: 'Amiri', serif; }
+.font-display { font-family: 'Rakkas', 'Amiri', serif; }
+
+.eyebrow {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .20em;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--gold-deep);
+}
+.eyebrow.on-green { color: var(--gold-soft); }
+
+/* ── Badge (grade d'authenticité) ───────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 12px;
+  padding: 5px 11px 5px 9px; border-radius: 999px; white-space: nowrap;
+}
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.badge.sahih       { background: var(--sahih-bg); color: var(--sahih); }
+.badge.sahih .dot  { background: var(--sahih); }
+.badge.hasan       { background: var(--hasan-bg); color: var(--hasan); }
+.badge.hasan .dot  { background: var(--hasan); }
+.badge.daif        { background: var(--daif-bg); color: var(--daif); }
+.badge.daif .dot   { background: var(--daif); }
+.badge.unknown     { background: var(--green-tint); color: var(--muted); }
+.badge.unknown .dot{ background: var(--muted); }
+
+/* ── Chip (suggestion / filtre) ─────────────────────────────────────────── */
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 13.5px;
+  padding: 9px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--hair); background: var(--card); color: var(--green);
+  box-shadow: var(--shadow-sm); transition: transform .16s, box-shadow .16s, background .16s;
+}
+.chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.chip.on-green {
+  background: rgba(255,255,255,.08); color: #fff;
+  border-color: rgba(255,255,255,.22); box-shadow: none;
+}
+.chip.on-green:hover { background: rgba(255,255,255,.16); }
+.chip.active {
+  background: var(--brand); color: #fff; border-color: var(--brand);
+}
+
+/* ── Hadith card ────────────────────────────────────────────────────────── */
+.hcard {
+  background: var(--card); border: 1px solid var(--hair);
+  border-radius: 22px; box-shadow: var(--shadow-md); overflow: hidden;
+  min-width: 0;
+}
+.hcard__ar  { font-family: 'Noto Naskh Arabic', serif; direction: rtl; text-align: right; color: var(--green-deep); font-weight: 500; }
+.hcard__fr  { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ink-2); }
+.hcard__src { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--muted); }
+
+/* ── Search pill ────────────────────────────────────────────────────────── */
+.search-pill {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border-radius: 999px;
+  border: 1px solid var(--hair); box-shadow: var(--shadow-lg);
+}
+.search-pill input {
+  border: 0; outline: 0; background: transparent; flex: 1;
+  font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ink); min-width: 0;
+}
+.search-pill input::placeholder { color: var(--muted); }
+.search-pill__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--brand); color: var(--gold-soft);
+  border-radius: 999px; border: 0; cursor: pointer; flex-shrink: 0;
+  transition: background .15s, transform .15s;
+}
+.search-pill__btn:hover { background: var(--green-soft); transform: scale(1.04); }
+
+/* ── Icon button ────────────────────────────────────────────────────────── */
+.iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hair); background: var(--card); color: var(--green);
+  border-radius: 12px; cursor: pointer; transition: background .15s, color .15s, transform .15s;
+  flex-shrink: 0;
+}
+.iconbtn:hover { background: var(--green-tint); transform: translateY(-1px); }
+.iconbtn.on-green {
+  background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); color: #fff;
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────── */
+.divider { display: flex; align-items: center; gap: 12px; }
+.divider .line { height: 1px; background: var(--hair); flex: 1; }
+.divider .gem  { color: var(--gold); font-size: 10px; }
+
+/* ── Filter check ───────────────────────────────────────────────────────── */
+.filter-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 0; cursor: pointer;
+}
+.filter-box {
+  width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+  border: 1.6px solid var(--hair); background: var(--card);
+  display: grid; place-items: center; color: #fff;
+  transition: background .15s, border-color .15s;
+}
+
+/* ── Isnad chain ────────────────────────────────────────────────────────── */
+.chain-dot {
+  width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid var(--paper);
+}
+.chain-line { width: 2px; flex: 1; background: var(--green-tint-2); }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: rgba(27,67,50,.18); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Bottom nav safe area ───────────────────────────────────────────────── */
+.pb-safe { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
